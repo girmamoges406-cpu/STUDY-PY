@@ -1,0 +1,56 @@
+import json
+
+class StudentSystem:
+    def __init__(self):
+        self.students = {}
+
+    def add_student(self, name, math, science, english):
+        average = (math + science + english) / 3
+        grade = self.calculate_grade(average)
+        self.students[name] = {
+            "Math": math,
+            "Science": science,
+            "English": english,
+            "Average": round(average, 2),
+            "Grade": grade
+        }
+
+    def calculate_grade(self, average):
+        if average >= 90: return "A"
+        elif average >= 80: return "B"
+        elif average >= 70: return "C"
+        elif average >= 60: return "D"
+        else: return "F"
+
+    def display_all_students(self):
+        if not self.students:
+            print("\n⚠️ ምንም ተማሪ የለም!")
+            return
+        print("\n================== የተማሪዎች ሪፖርት ==================")
+        for name, data in self.students.items():
+            print(f"ስም: {name} | አማካይ: {data['Average']} | ደረጃ: {data['Grade']}")
+            print("-" * 50)
+
+def main():
+    system = StudentSystem()
+    system.add_student("አቤል", 85, 90, 88)
+    system.add_student("አልማዝ", 72, 65, 80)
+    system.add_student("በረከት", 55, 60, 58)
+    system.add_student("ክርስቲና", 94, 91, 96)
+    system.add_student("ዳዊት", 81, 75, 79)
+
+    print("👋 እንኳን ወደ ተማሪዎች ሲስተም መጡ!")
+    while True:
+        print("\n1. ሁሉንም ተማሪዎች አሳይ")
+        print("2. ዝጋ")
+        ምርጫ = input("ምርጫዎን ያስገቡ (1 ወይም 2): ")
+        if ምርጫ == "1":
+            system.display_all_students()
+        elif ምርጫ == "2":
+            print("ቻው!")
+            break
+        else:
+            print("እባክዎ 1 ወይም 2 ብቻ ይምረጡ!")
+
+if __name__ == "__main__":
+    main()
